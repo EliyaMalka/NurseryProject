@@ -1,0 +1,107 @@
+/* ============================================================
+   בסיס עיצוב גלובלי - מערכת המשתלה
+   ============================================================ */
+
+:root {
+  --green-dark: #2E7D32;
+  --green: #4CAF50;
+  --green-light: #f1f8e9;
+  --green-lighter: #e8f5e9;
+  --text: #333;
+  --text-muted: #666;
+  --border: #e0e0e0;
+  --bg: #f7f9f5;
+  --white: #fff;
+  --danger: #f44336;
+  --radius: 10px;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+  --font: 'Segoe UI', 'Rubik', 'Assistant', system-ui, -apple-system, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font);
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font);
+}
+
+a {
+  color: var(--green-dark);
+}
+
+/* אלמנטים אינטראקטיביים - מעבר חלק */
+button {
+  font-family: inherit;
+  transition: filter 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+}
+
+button:not(:disabled):hover {
+  filter: brightness(1.05);
+}
+
+button:not(:disabled):active {
+  transform: translateY(1px);
+}
+
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: 15px;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--green) !important;
+  box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.15);
+}
+
+img {
+  max-width: 100%;
+}
+
+/* ============================================================
+   אנימציות
+   ============================================================ */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* כרטיסים ותצוגות תוכן מקבלים כניסה עדינה */
+.fade-in {
+  animation: fadeIn 0.3s ease both;
+}

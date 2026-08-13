@@ -1,0 +1,110 @@
+.navbar {
+    background-color: var(--green-dark);
+    color: white;
+    padding: 12px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    margin-bottom: 20px;
+    position: relative;
+    flex-wrap: wrap;
+}
+
+.navbar-brand {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: white;
+}
+
+.navbar-brand h3 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.navbar-brand .role-badge {
+    font-size: 12px;
+    opacity: 0.85;
+}
+
+.navbar-links {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.navbar-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+    padding: 6px 4px;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.15s ease;
+}
+
+.navbar-links a:hover {
+    border-bottom-color: rgba(255, 255, 255, 0.7);
+}
+
+.navbar-links a.highlight {
+    color: #FFEB3B;
+}
+
+.navbar-logout {
+    background-color: var(--danger);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* כפתור ההמבורגר - מוסתר במחשב */
+.navbar-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+    line-height: 1;
+}
+
+/* ============================================================
+   תצוגת טלפון - סידור מסך שני
+   ============================================================ */
+@media (max-width: 768px) {
+    .navbar-toggle {
+        display: block;
+    }
+
+    .navbar-links {
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        width: 100%;
+        margin-top: 12px;
+    }
+
+    /* כשהתפריט פתוח */
+    .navbar-links.open {
+        display: flex;
+    }
+
+    .navbar-links a,
+    .navbar-links .navbar-logout {
+        width: 100%;
+        padding: 12px 8px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .navbar-logout {
+        margin-top: 8px;
+        text-align: center;
+    }
+}
